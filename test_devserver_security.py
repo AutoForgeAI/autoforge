@@ -192,6 +192,10 @@ class TestBlockedCommands:
         with pytest.raises(ValueError, match="poetry custom_command"):
             validate_custom_command_strict("poetry install")
 
+    def test_poetry_run_python_dash_c(self):
+        with pytest.raises(ValueError, match="python -c is not allowed"):
+            validate_custom_command_strict("poetry run python -c 'import os'")
+
 
 # =============================================================================
 # validate_custom_command_strict - Injection attempts

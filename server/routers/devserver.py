@@ -141,6 +141,8 @@ def validate_custom_command_strict(cmd: str) -> None:
         # Allow: poetry run <subcmd> ...
         if len(argv) < 3 or argv[1] != "run":
             raise ValueError("poetry custom_command must be 'poetry run <command> ...'")
+        # The wrapped command must satisfy the same allowlist as a top-level command.
+        validate_custom_command_strict(shlex.join(argv[2:]))
 
     if base == "uvicorn":
         if len(argv) < 2 or ":" not in argv[1]:
